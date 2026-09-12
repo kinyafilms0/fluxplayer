@@ -12,6 +12,15 @@ export interface AnalyticsOptions {
 export interface FluxPlayerOptions extends Partial<Option> {
   container: string | HTMLDivElement;
   url: string;
+  /**
+   * Branding. Accepted, and currently not drawn anywhere.
+   *
+   * These fed a bottom-left lockup in the three-layer UI that 2.0 replaced with
+   * a single control bar, which has no room for it. They are kept rather than
+   * removed so existing callers still type-check, but passing them has no
+   * effect — deliberately, pending a decision on whether branding belongs in
+   * the new bar at all.
+   */
   logoUrl?: string;
   logoAlt?: string;
   logoLabel?: string;

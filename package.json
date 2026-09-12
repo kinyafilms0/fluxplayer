@@ -1,6 +1,6 @@
 {
   "name": "fluxplayer",
-  "version": "1.3.0",
+  "version": "2.0.0",
   "description": "",
   "main": "./dist/fluxplayer.umd.js",
   "module": "./dist/fluxplayer.es.js",

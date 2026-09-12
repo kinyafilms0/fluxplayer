@@ -4,9 +4,10 @@ import {
   Volume2, 
   VolumeX, 
   Subtitles, 
-  Settings, 
-  Monitor, 
-  Maximize, 
+  Settings,
+  Monitor,
+  PictureInPicture2,
+  Maximize,
   Maximize2,
   Minimize,
   Search,
@@ -36,7 +37,13 @@ export const Icons = {
   mute: wrap(VolumeX),
   cc: wrap(Subtitles),
   settings: wrap(Settings),
-  pip: wrap(Monitor),
+  /*
+   * Monitor was standing in for picture-in-picture, which reads as "cast" or
+   * "desktop" rather than "pop the video out". lucide has the real one.
+   * Monitor stays exported in case something downstream still asks for it.
+   */
+  pip: wrap(PictureInPicture2),
+  monitor: wrap(Monitor),
   theater: wrap(Maximize2),
   fullscreen: wrap(Maximize),
   exitFullscreen: wrap(Minimize),

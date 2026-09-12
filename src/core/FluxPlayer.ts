@@ -6,6 +6,16 @@ import { Icons } from '../ui/icons';
 import { AnalyticsManager } from './Analytics';
 import type { FluxPlayerOptions, FluxEvents } from '../types';
 
+/**
+ * The accent, for the places CSS cannot reach.
+ *
+ * Artplayer takes its `theme` as a string at construction and the console badge
+ * is inline style, so neither can read the `--color-flux-lime` token in
+ * main.css. Those two are the only reasons this literal exists; everything that
+ * can be styled in CSS is styled there. Keep the two in step when changing it.
+ */
+export const FLUX_ACCENT = '#7ccf00';
+
 export class FluxPlayer extends EventEmitter<FluxEvents> {
   public art: Artplayer;
   private hls: Hls | null = null;
@@ -26,12 +36,15 @@ export class FluxPlayer extends EventEmitter<FluxEvents> {
       const style = document.createElement('style');
       style.id = 'flux-master-style';
       style.innerHTML = `
-        /* Hide default Artplayer gradients and shadows */
+        /*
+         * Only the rules that have to be global. The progress bar and the
+         * notice were also declared here in the old accent, losing every time
+         * to the higher-specificity rules in main.css that already style them
+         * -- so they were dead weight carrying a colour that had to be kept in
+         * step with a file it never affected. They live in main.css now.
+         */
         .art-video-container { background: #000 !important; }
         .art-controls { background: transparent !important; background-image: none !important; }
-        .art-notice { color: #1fd6fb !important; font-weight: bold !important; text-shadow: 0 0 10px rgba(31,214,251,0.5) !important; }
-        .art-progress-played { background: #1fd6fb !important; }
-        .art-progress-indicator { background: #1fd6fb !important; border: none !important; box-shadow: 0 0 8px #1fd6fb !important; }
       `;
       document.head.appendChild(style);
     }
@@ -41,7 +54,7 @@ export class FluxPlayer extends EventEmitter<FluxEvents> {
       ...artOptions,
       container,
       url,
-      theme: '#1fd6fb',
+      theme: FLUX_ACCENT,
       autoSize: true,
       fullscreenWeb: true,
       muted: false,
@@ -77,10 +90,12 @@ export class FluxPlayer extends EventEmitter<FluxEvents> {
     this.art.on('ready', () => {
       // 3. Branded Console Mark
       console.log(
-        `%c FluxPlayer %c v1.3.0 %c https://github.com/kinyafilms0/fluxplayer `,
-        'background: #1fd6fb; padding: 2px; border-radius: 3px 0 0 3px; color: #fff; font-weight: bold;',
+        // Second copy of the version, kept in step with package.json by hand.
+        // It has already drifted once; a define in vite.config would end that.
+        `%c FluxPlayer %c v2.0.0 %c https://github.com/kinyafilms0/fluxplayer `,
+        `background: ${FLUX_ACCENT}; padding: 2px; border-radius: 3px 0 0 3px; color: #000; font-weight: bold;`,
         'background: #35495e; padding: 2px; color: #fff;',
-        'background: transparent; padding: 2px; color: #1fd6fb;'
+        `background: transparent; padding: 2px; color: ${FLUX_ACCENT};`
       );
       console.log('FLUX: Clean Slate Active');
     });
